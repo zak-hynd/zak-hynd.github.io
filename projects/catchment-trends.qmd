@@ -4,7 +4,6 @@ subtitle: "Working out what an 'interactive map' should be, then building it"
 description: "Requirements analysis and ArcGIS Online build for Our Land and Water, at Manaaki Whenua – Landcare Research."
 date: 2026-07-07
 image: assets/catchment-trends/catchment-portfolio-app.webp
-order: 5
 ---
 
 Manaaki Whenua – Landcare Research (since folded into the Bioeconomy Science Institute) held a contract to build an "interactive map" for Our Land and Water, a National Science Challenge project linking land-use change to soil and water quality across a set of New Zealand catchments. What the map was for, and who it was for, weren't in the contract – so that's where the work started.

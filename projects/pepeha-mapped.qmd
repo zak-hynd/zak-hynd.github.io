@@ -3,7 +3,6 @@ title: "Pepeha Mapped"
 subtitle: "A self-introduction rendered as a software pipeline – live data in, five-page atlas out"
 description: "A five-page PDF pepeha built by a Python pipeline – all geodata fetched live at runtime, nothing bundled, nothing hand-assembled."
 date: 2026-07-06
-order: 4
 image: assets/pepeha/globe-clean.webp
 ---
 

@@ -4,7 +4,6 @@ subtitle: "Population-weighted road distance to hospital, across 66 territorial 
 description: "Road-network distance to the nearest DHB hospital, mapped as a choropleth and paired with the scatterplot that shows who the distances impact."
 date: 2026-07-08
 image: assets/far-from-help/choropleth.webp
-order: 1
 ---
 
 This started in a spatial analysis course (GISC404). A lab had us testing deprivation for spatial autocorrelation – Moran's I, LISA – and asked what other factors might be worth looking at alongside it. I calculated the euclidean distance to the nearest hospital: quickly done and appearing correlated at first glance, but flawed because it ignores the roads people actually drive. When the geovisual analytics course (GISC403) set an open cartography brief, I took the chance to build the road-network version properly.

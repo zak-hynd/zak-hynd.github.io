@@ -3,7 +3,6 @@ title: "River Braid Change Mapping"
 subtitle: "A satellite triage layer for braided-river channel change, tested on the May 2021 Canterbury flood"
 description: "Fusing SAR and multispectral satellite imagery to map braided-river channel change after a major flood – a proof of concept for wide-area monitoring."
 date: 2026-07-05
-order: 2
 image: assets/river-braids/change-map-crop.webp
 ---
 

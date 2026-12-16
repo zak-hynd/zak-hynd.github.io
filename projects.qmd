@@ -9,7 +9,7 @@ listing:
       - projects/pepeha-mapped.qmd
       - projects/catchment-trends.qmd
     type: grid
-    sort: "order asc"
+    sort: false  # order = contents order; no order: field on pages
     fields: [image, title, description]
     page-size: 12
   - id: other-work
@@ -17,7 +17,7 @@ listing:
       - projects/far-from-help.qmd
       - projects/other-work.qmd
     type: table
-    sort: "order asc"
+    sort: false  # order = contents order; no order: field on pages
     fields: [title, description]
     sort-ui: false
     filter-ui: false

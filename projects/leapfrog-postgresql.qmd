@@ -3,7 +3,6 @@ title: "Leapfrog + PostgreSQL drilling workflow"
 subtitle: "Rebuilding an encumbered geologic model, and the database layer beneath the tool"
 description: "Geologic modelling and database workflow for Ivanhoe Electric, Arizona."
 date: 2026-06-27
-order: 1
 image: assets/leapfrog-postgresql/09-Final-combined-model.svg
 format:
   html:

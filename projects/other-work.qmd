@@ -2,7 +2,6 @@
 title: "Other work"
 description: "Smaller pieces that show something the main projects don't."
 date: 2026-07-17
-order: 2
 ---
 
 Smaller pieces, each here because it shows something specific: geomodelling applied to earthquake hazard, cartographic design under pressure, and an analytical instinct that travels outside geospatial work entirely.

@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-12-17">
+<meta name="description" content="Interpolating groundwater levels from 978 piezometers, choosing a method under spatial cross-validation, and calibrating its uncertainty.">
+
+<title>Shallow groundwater surfaces for Christchurch – zh:</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-d0ae9245876894da5ac7e18953ecc5cc.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-0531856129172c2ec6e74bb279dd3518.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link rel="icon" type="image/svg+xml" sizes="any" href="../assets/favicon/favicon.svg?v=1">
+
+<link rel="icon" type="image/x-icon" href="../assets/favicon/favicon.ico?v=1">
+
+<link rel="apple-touch-icon" href="../assets/favicon/apple-touch-icon.png?v=1">
+<script>
+
+  if (window.location.hash === '#toggle-goatcounter') {
+
+    if (localStorage.getItem('skipgc') === 't') {
+
+      localStorage.removeItem('skipgc');
+
+      alert('GoatCounter counting ENABLED in this browser.');
+
+    } else {
+
+      localStorage.setItem('skipgc', 't');
+
+      alert('GoatCounter counting DISABLED in this browser.');
+
+    }
+
+  }
+
+  if (localStorage.getItem('skipgc') === 't') {
+
+    window.goatcounter = { no_onload: true };
+
+  }
+
+</script>
+
+<script data-goatcounter="https://zakhynd.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">zh:</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../projects.html"> 
+<span class="menu-text">Projects</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/zak-hynd"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#approach" id="toc-approach" class="nav-link active" data-scroll-target="#approach">Approach</a></li>
+  <li><a href="#data-quality" id="toc-data-quality" class="nav-link" data-scroll-target="#data-quality">Data quality</a></li>
+  <li><a href="#spatial-structure-and-terrain" id="toc-spatial-structure-and-terrain" class="nav-link" data-scroll-target="#spatial-structure-and-terrain">Spatial structure and terrain</a></li>
+  <li><a href="#model-comparison-and-validation" id="toc-model-comparison-and-validation" class="nav-link" data-scroll-target="#model-comparison-and-validation">Model comparison and validation</a></li>
+  <li><a href="#uncertainty" id="toc-uncertainty" class="nav-link" data-scroll-target="#uncertainty">Uncertainty</a></li>
+  <li><a href="#delivery" id="toc-delivery" class="nav-link" data-scroll-target="#delivery">Delivery</a></li>
+  <li><a href="#limitations-and-recommendations" id="toc-limitations-and-recommendations" class="nav-link" data-scroll-target="#limitations-and-recommendations">Limitations and recommendations</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Shallow groundwater surfaces for Christchurch</h1>
+<p class="subtitle lead">Aqualinc Research internship, 2026</p>
+</div>
+
+<div>
+  <div class="description">
+    Interpolating groundwater levels from 978 piezometers, choosing a method under spatial cross-validation, and calibrating its uncertainty.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 17, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>After the 2010–11 Canterbury earthquakes, the Earthquake Commission installed a network of piezometers across Christchurch to monitor shallow groundwater: the Automated Piezometer Programme (APP) network, which <a href="https://aqualinc.co.nz/projects/custodians-of-christchurch-citys-shallow-groundwater-monitoring-network/">Aqualinc</a> describes as one of the world’s largest shallow-groundwater monitoring programmes. Ownership passed to Christchurch City Council (CCC) in 2019, and Aqualinc Research manages the network on the council’s behalf. Where the water table is shallow, flood risk is higher, and mapped groundwater levels help CCC decide how land is used in those areas. The surfaces also serve as the starting point for Aqualinc’s modelling of how groundwater levels will change with sea-level rise.</p>
+<p>As part of my postgraduate studies, I interned at Aqualinc, building groundwater-level and depth-to-groundwater surfaces from APP and other piezometer records for median (q50) and high (85th percentile, q85) levels, each with an estimate of its uncertainty. Choosing the interpolation method was part of the job. The method also had to be well documented so Aqualinc could rerun it as the network grows, and defensible, since CCC would rely on the surfaces and the public would see them.</p>
+<div id="fig-piezometer-map" class="fig-capped quarto-float quarto-figure quarto-figure-center anchored" alt="Map of the study area. Piezometers cluster densely across eastern Christchurch; the western and southern plains have few.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-piezometer-map-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/aqualinc-groundwater/piezometer-map.webp" class="img-fluid figure-img" alt="Map of the study area. Piezometers cluster densely across eastern Christchurch; the western and southern plains have few.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-piezometer-map-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Study area and the 978 piezometers used in modelling: 255 in the APP network and 723 other piezometers. Wells outside the study area were used in modelling; the surfaces are clipped to it. Basemap: LINZ Topo50.
+</figcaption>
+</figure>
+</div>
+<section id="approach" class="level2">
+<h2 class="anchored" data-anchor-id="approach">Approach</h2>
+<p>I started from a workflow I’d used in class on the Wolfcamp aquifer, a classic groundwater-head dataset, and rebuilt it in Python: explore the data, look for broad spatial trends, remove them, and examine the structure of what’s left with variograms. Every method then ran through the same evaluation framework, so the comparisons were like-for-like.</p>
+<p>Kriging was the natural candidate. It suits this kind of data, and its standard error seemed to cover the uncertainty half of the brief out of the box. Radial basis functions (RBF) I knew from Leapfrog, and I wanted to see how they compared. Inverse-distance weighting, triangulation and natural neighbour weren’t real contenders but benchmarks, the way mining resource estimates are checked against simpler models: they show whether the more complex methods earn their keep.</p>
+</section>
+<section id="data-quality" class="level2">
+<h2 class="anchored" data-anchor-id="data-quality">Data quality</h2>
+<p>Some of the first models put the water table above the ground in many areas – erroneously artesian. Working out why soaked up a lot of time and moved the focus from methods to inputs.</p>
+<p>Checking the data became a loop that ran alongside the modelling. An artesian patch around one piezometer, or a spot of high error or uncertainty, sent me back to that well’s records, its neighbours and the terrain, to see whether it made sense. The causes varied: records and terrain on different vertical datums, well positions that disagreed with other sources, near-duplicate wells and errors in the recorded offset between the measuring point and the ground. I also compiled the <a href="https://www.ecan.govt.nz/data/well-search">ECan well records</a> for most sites as an independent check on locations and elevations.</p>
+<p>I flagged suspect records, and Aqualinc decided what to correct or remove. The corrected data generally validated better.</p>
+</section>
+<section id="spatial-structure-and-terrain" class="level2">
+<h2 class="anchored" data-anchor-id="spatial-structure-and-terrain">Spatial structure and terrain</h2>
+<p>A variogram describes how differences between measurements change as the distance between them increases. On the raw groundwater levels, the differences kept growing over every distance plotted, a sign of a broad trend rather than local variation. Much of that trend appeared to follow the land surface. That’s consistent with the literature, where shallow water tables often <a href="https://doi.org/10.1111/j.1745-6584.2005.00090.x">follow topography in subdued form</a>, to varying degrees. Taking terrain out as the trend cut the leftover variability by roughly an order of magnitude.</p>
+<div id="fig-variogram" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Chart of semivariance (log scale) against distance between wells. For the raw groundwater levels it rises steadily with distance; after removing the terrain trend, it levels off at roughly a tenth of that.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-variogram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/aqualinc-groundwater/variogram.svg" class="img-fluid figure-img" alt="Chart of semivariance (log scale) against distance between wells. For the raw groundwater levels it rises steadily with distance; after removing the terrain trend, it levels off at roughly a tenth of that.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-variogram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: How much groundwater levels differ as wells get farther apart, before and after removing the terrain trend (empirical variograms). The semivariance axis is logarithmic.
+</figcaption>
+</figure>
+</div>
+<p>Using the raw 1 m LiDAR created other issues, though: every gravel pit, stopbank, road embankment and landfill mound printed straight through onto a water table several metres down – while the features are real, groundwater shouldn’t follow them at that scale. I masked prominent pits and mounds, then smoothed the terrain surface – more where the water table is deep and less where it’s shallow. The result keeps the broad relationship with topography without the micro-relief.</p>
+</section>
+<section id="model-comparison-and-validation" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="model-comparison-and-validation">Model comparison and validation</h2>
+<p>Standard leave-one-out cross-validation removes one measurement at a time, runs the model on the rest, and predicts the missing value. Measured that way, every model scored about the same: root mean square error (RMSE), roughly the typical error in metres, was between 0.9 and 1.3 m, because each withheld well still had close neighbours to lean on. This is a weak test for models whose main job is to interpolate over gaps, and this network has large ones, especially away from the city.</p>
+<p>So I stress-tested every model with spatial block cross-validation. The study area was split into six blocks, each withheld in turn and predicted from the other five. Under that test, the performance gap between models was much starker. Kriging with terrain as the trend had the lowest error across all wells, at about 1.9 m RMSE; kriging with only a local slope scored 8.9 m.</p>
+<p>A second design, added later, withheld alternating 4 km squares in a checkerboard to test shorter gaps. There, a terrain-informed RBF, with distance to rivers added to its trend, beat terrain kriging, and shifting the grid by 2 km made a big difference to most models’ errors. No model won every test, but since the purpose is prediction across large gaps, I weighted the six-block result higher and recommended terrain kriging.</p>
+<div id="fig-validation" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Two maps of the study area, one split into six validation blocks and the other into a checkerboard of 4 km squares.">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-validation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
+<img src="assets/aqualinc-groundwater/validation.webp" class="img-fluid figure-img column-body-outset" alt="Two maps of the study area, one split into six validation blocks and the other into a checkerboard of 4 km squares.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-validation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Spatial validation layouts. Left: six blocks, each withheld in turn and predicted from the other five: north (200 piezometers), urban north (222), urban middle (273), urban south (222), south (30) and west (31). Right: a checkerboard of 4 km squares, grey and white withheld alternately (origin 0; origin 1 shifts the grid by 2 km).
+</figcaption>
+</figure>
+</div>
+<div id="fig-rmse" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Chart of RMSE for selected model variants under leave-one-out, six-block and checkerboard validation.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rmse-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/aqualinc-groundwater/rmse.svg" class="img-fluid figure-img" alt="Chart of RMSE for selected model variants under leave-one-out, six-block and checkerboard validation.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rmse-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: How far off each model’s predictions were under each validation design: RMSE (m) for the kriging and RBF variants under leave-one-out, six-block and checkerboard validation (both grid origins).
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="uncertainty" class="level2">
+<h2 class="anchored" data-anchor-id="uncertainty">Uncertainty</h2>
+<p>Where shallow groundwater and high uncertainty overlap is where new wells would add the most – infill monitoring, the way a mining company infill-drills a resource. That makes the uncertainty map a product in its own right, not just a caveat on the surface.</p>
+<div id="fig-uncertainty" class="fig-capped quarto-float quarto-figure quarto-figure-center anchored" alt="Map of the study area. The interval is narrowest across the densely monitored east and widest across the western plains. Hatching, where the water table is more than 2 m deep, covers most of the west.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-uncertainty-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/aqualinc-groundwater/uncertainty.webp" class="img-fluid figure-img" alt="Map of the study area. The interval is narrowest across the densely monitored east and widest across the western plains. Hatching, where the water table is more than 2 m deep, covers most of the west.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-uncertainty-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: How far the actual depth to groundwater could be from the mapped surface: half-width of the 95% prediction interval for the terrain kriging depth surface (q50), calibrated against the six-block validation errors. Patches deeper than 2 m but smaller than 10 hectares aren’t hatched.
+</figcaption>
+</figure>
+</div>
+<p>Of the model types I compared, kriging is the only one with a built-in uncertainty measure: its standard error. That measure depends on the fitted model and where the wells sit, but not on the measured values themselves, so it doesn’t account for errors in the data or in the trend. In the six-block test, wells with a higher standard error were barely more likely to have larger errors.</p>
+<p>To compare all the models on equal terms, I needed an uncertainty measure that any of them could produce. Each model was refitted 30 times on random 80% subsets of the wells, and how much the surface moves between refits – the ensemble spread – shows where it relies heavily on a few wells. Read as a 95% prediction interval, it looks reassuring: within ±0.3 m across most of the city, and past ±1 m mostly in the sparsely monitored west.</p>
+<p>But the spread measures how stable the surface is. Every refit uses the same trend and the same records, so anything they all get wrong never shows up as spread – a trend that misses something locally, or variation between wells that no record captures. A 95% prediction interval built from the spread alone contained only 19% of the held-out wells, which makes it more of a floor on the real uncertainty than a reasonable estimate of it.</p>
+<p>To turn the spread into an estimate of prediction error, I calibrated it against the six-block test: how far off the held-out predictions actually were, given how much the surface moved at each well. <a href="https://doi.org/10.1175/MWR2904.1">Weather forecasters do much the same</a> with ensemble forecasts, which also tend to come out too narrow and are adjusted against what actually happened. The calibrated interval is about ten times wider than the raw spread, and like the spread, it can be produced for any model. The prediction intervals for the recommended surfaces are based on it.</p>
+<p>Multiplying by 1.96 to get a 95% interval assumes the errors are roughly normal. Across all held-out wells, 95% sit within 2.0 times the calibrated estimate, against 1.96 for a normal distribution – close enough.</p>
+<p>After the internship, I rechecked the calibration block by block. I knew it held up across all the held-out wells, but I’d suspected the sparse south and west were widening the interval for the rest of the map. That was only partly the case: it’s wider than it needs to be in the north, but too narrow in urban south – and generally too wide nearer piezometers, and too narrow farther from them (<a href="#fig-calibration-blocks" class="quarto-xref">Figure&nbsp;6</a>). I also tried recalibrating against the checkerboard validation errors, but that didn’t change the intervals much, so much of the uncertainty width still comes from the models and data.</p>
+<div id="fig-calibration-blocks" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Chart of held-out errors divided by calibrated uncertainty for each of the six validation blocks, against a dark purple band where 95% of wells should sit.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-calibration-blocks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/aqualinc-groundwater/calibration-blocks.svg" class="img-fluid figure-img" alt="Chart of held-out errors divided by calibrated uncertainty for each of the six validation blocks, against a dark purple band where 95% of wells should sit.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-calibration-blocks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: How well the calibrated 95% interval fits each validation block. Each held-out error is divided by its calibrated uncertainty; if the interval fits, 95% of wells sit inside the band. Below zero, the water table is higher than predicted.
+</figcaption>
+</figure>
+</div>
+<p>The south is a different problem. The model is biased there: it puts the water table about 3 m deeper than the wells show. The interval appears to be about the right width, but it’s centred in the wrong place, so a third of the 30 held-out wells sit outside it, all on the same side. The calibration only adjusts the interval’s width, not where it’s centred, so it can’t correct for this. A more likely cause is something the terrain trend doesn’t capture there, such as the local geology.</p>
+<p>Even in the densely monitored city, where the water table is within 2 m of the ground surface, it typically sits 1.2 ± 1.7 m below ground (95% interval) – an interval wider than the depth itself. At that width, the surfaces are probably better suited to regional screening than to decisions about individual properties.</p>
+</section>
+<section id="delivery" class="level2">
+<h2 class="anchored" data-anchor-id="delivery">Delivery</h2>
+<p>Aqualinc’s usual tools for this work are GMS and ArcGIS Pro, so the first question was whether the recommended model could run in either. GMS handles the simpler kriging without terrain and could be run with the parameters I recommended, but it can’t do terrain-based regression kriging. ArcGIS Pro’s empirical Bayesian kriging (EBK) regression prediction can use a terrain covariate and looked promising in early checks, but requires the Geostatistical Analyst extension, which Aqualinc doesn’t have. I ran these methods manually in ArcGIS Pro to cross-check the Python implementations, but didn’t take EBK through the full validation.</p>
+<p>So I gave Aqualinc the recommended model as a Python workflow – terrain smoothing, input checks, model evaluation, and regeneration of the surfaces and their uncertainty – documented so it can be rerun the next time the well logs are collected.</p>
+</section>
+<section id="limitations-and-recommendations" class="level2">
+<h2 class="anchored" data-anchor-id="limitations-and-recommendations">Limitations and recommendations</h2>
+<p>Much of the remaining error probably comes from things the model can’t see: measuring-point elevations and well positions that couldn’t all be checked, records with different lengths and periods, and local geology that the terrain trend doesn’t capture. The surfaces are also held in place by control points along rivers, the coast and hill margins, which encode Aqualinc’s expert judgement. The validation scored measured wells only, so the controls went untested.</p>
+<p>Further work I’d recommend:</p>
+<ul>
+<li><strong>A validation design built around the council’s question</strong>, with errors reported separately for shallow, more flood-prone areas, and the uncertainty recalibrated against it.</li>
+<li><strong>Calibration that varies with distance to the nearest piezometer</strong>, rather than one setting for the whole map, so the interval narrows near wells and widens away from them.</li>
+<li><strong>Treating the control points like piezometers</strong>, freeing them up in the ensemble refits and the validation rather than holding them fixed, to see how much error they introduce.</li>
+<li><strong>A closer look at the south</strong>, where the model puts the water table about 3 m too deep.</li>
+<li><strong>A like-for-like comparison of terrain kriging and the terrain-informed RBF</strong>, changing one component at a time, since each did better on a different test.</li>
+</ul>
+<p>Two lessons stand out. Which model wins depends heavily on the validation scheme, so designing that scheme deserves as much attention as choosing the model. And “defensible” can mean different things. Because the surfaces could feed into property LIMs (Land Information Memoranda), I took the strict reading. Next time, I’d try to agree early on what the outputs need to support, and design the analysis to suit.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+
+document.addEventListener('DOMContentLoaded', function () {
+
+  var icon = document.querySelector('i.bi-envelope');
+
+  if (!icon) return;
+
+  var link = icon.closest('a');
+
+  if (!link) return;
+
+  link.addEventListener('click', function (e) {
+
+    e.preventDefault();
+
+    navigator.clipboard.writeText('zak.hynd@gmail.com').then(function () {
+
+      var toast = document.createElement('span');
+
+      toast.textContent = 'Email copied';
+
+      toast.style.cssText = 'position:fixed;bottom:1rem;right:1rem;background:#30203e;' +
+
+        'color:#dce3ec;padding:6px 12px;border-radius:6px;font-size:0.8rem;' +
+
+        'z-index:1000;opacity:0;transition:opacity 0.25s';
+
+      document.body.appendChild(toast);
+
+      requestAnimationFrame(function () { toast.style.opacity = '1'; });
+
+      setTimeout(function () {
+
+        toast.style.opacity = '0';
+
+        setTimeout(function () { toast.remove(); }, 300);
+
+      }, 1500);
+
+    });
+
+  });
+
+});
+
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Zak Hynd</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/zak-hynd">
+      <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="javascript:void(0)">
+      <i class="bi bi-envelope" role="img" aria-label="Copy email address">
+</i> 
+    </a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

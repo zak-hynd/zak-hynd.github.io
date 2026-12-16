@@ -73,9 +73,14 @@ a:hover {
      2. outset — wider-than-body on desktop, normal on mobile   (.column-body-outset)
      3. normal — page width on both                            (no class) */
 
-/* 1. Capped. */
-.fig-capped,
-.fig-capped :is(img, svg) {
+/* 1. Capped. Only the media is capped, never the wrapper, so the
+   caption keeps the full column width under a narrow image. The
+   cross-section slider (leapfrog-postgresql) is raw HTML, not
+   img/svg, so it's named here to keep its 600px cap. */
+img.fig-capped,
+svg.fig-capped,
+.fig-capped :is(img, svg),
+.fig-capped .cs-slider-wrap {
   display: block;
   margin-inline: auto;
   width: 100%;

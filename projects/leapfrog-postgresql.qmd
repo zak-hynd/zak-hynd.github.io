@@ -54,7 +54,7 @@ The idealised cross‑section below shows why the deposit has to be broken into 
 
 ::: {#fig-cross-section .fig-capped}
 ```{=html}
-<div class="cs-slider-wrap" style="margin: 2rem 0;">
+<div class="cs-slider-wrap" style="margin: 2rem auto;">
   <div style="position: relative;">
     <img id="cs-img" src="" alt="Cross-section step" style="width: 100%; height: auto; display: block;" />
   </div>

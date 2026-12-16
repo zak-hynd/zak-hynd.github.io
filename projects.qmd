@@ -4,6 +4,7 @@ listing:
   - id: primary
     contents:
       - projects/leapfrog-postgresql.qmd
+      - projects/aqualinc-groundwater.qmd
       - projects/river-braids.qmd
       - projects/ai-workflow.qmd
       - projects/pepeha-mapped.qmd

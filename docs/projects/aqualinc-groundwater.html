@@ -302,11 +302,18 @@ Figure&nbsp;6: How well the calibrated 95% interval fits each validation block. 
 </div>
 <p>The south is a different problem. The model is biased there: it puts the water table about 3 m deeper than the wells show. The interval appears to be about the right width, but it’s centred in the wrong place, so a third of the 30 held-out wells sit outside it, all on the same side. The calibration only adjusts the interval’s width, not where it’s centred, so it can’t correct for this. A more likely cause is something the terrain trend doesn’t capture there, such as the local geology.</p>
 <p>Even in the densely monitored city, where the water table is within 2 m of the ground surface, it typically sits 1.2 ± 1.7 m below ground (95% interval) – an interval wider than the depth itself. At that width, the surfaces are probably better suited to regional screening than to decisions about individual properties.</p>
+<!-- Example numbers: delivered q50 all-controls RK-terrain rasters; "core" = the two dense 12 km cells defining the urban blocks (E 1,560,000–1,584,000; N 5,172,000–5,184,000), cells with depth < 2 m: median depth 1.17 m, median unc_emp 0.85 m → ±1.67 m. Whole-surface median unc_emp 1.51 m (matches report). -->
 </section>
 <section id="delivery" class="level2">
 <h2 class="anchored" data-anchor-id="delivery">Delivery</h2>
 <p>Aqualinc’s usual tools for this work are GMS and ArcGIS Pro, so the first question was whether the recommended model could run in either. GMS handles the simpler kriging without terrain and could be run with the parameters I recommended, but it can’t do terrain-based regression kriging. ArcGIS Pro’s empirical Bayesian kriging (EBK) regression prediction can use a terrain covariate and looked promising in early checks, but requires the Geostatistical Analyst extension, which Aqualinc doesn’t have. I ran these methods manually in ArcGIS Pro to cross-check the Python implementations, but didn’t take EBK through the full validation.</p>
 <p>So I gave Aqualinc the recommended model as a Python workflow – terrain smoothing, input checks, model evaluation, and regeneration of the surfaces and their uncertainty – documented so it can be rerun the next time the well logs are collected.</p>
+<!-- TODO: once the report is public, uncomment this and add to the RMSE caption: "Bias and MAE for every method are in the full report." -->
+<!-- Uncomment once public
+::: {.callout-note appearance="simple"}
+Full method and results: [Report title](URL), Aqualinc Research report to Christchurch City Council.
+:::
+-->
 </section>
 <section id="limitations-and-recommendations" class="level2">
 <h2 class="anchored" data-anchor-id="limitations-and-recommendations">Limitations and recommendations</h2>

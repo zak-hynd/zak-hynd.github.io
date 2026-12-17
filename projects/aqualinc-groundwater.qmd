@@ -1,7 +1,7 @@
 ---
 title: "Shallow groundwater surfaces for Christchurch"
-subtitle: "Aqualinc Research internship, 2026"
-description: "Interpolating groundwater levels from 978 piezometers, choosing a method under spatial cross-validation, and calibrating its uncertainty."
+subtitle: "Choosing an interpolation method by how well it predicts across gaps, and calibrating its uncertainty"
+description: "Water-table maps and their uncertainty for Christchurch City Council – Aqualinc Research internship, 2026."
 image: assets/aqualinc-groundwater/uncertainty.webp
 date: 2026-12-17
 ---

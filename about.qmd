@@ -2,7 +2,7 @@
 title: "About"
 ---
 
-I came into software through geoscience, and I've stayed close to it. A geology degree first, then most of a decade building the platforms geologists actually work in – close enough to the technical detail to be useful, far enough up to shape what got built. The job titles along the way were product ones; the work was turning competing demands into something a team could build.
+I came into software through geoscience, and I've stayed close to it. A geology degree first, then a decade building the platforms geologists actually work in – close enough to the technical detail to be useful, far enough up to shape what got built. The job titles along the way were product ones; the work was turning competing demands into something a team could build.
 
 Early on, a push to bring automated testing into the release process, to make it faster and more reliable. Later, a feature-priority framework that pulled competing business-unit demands into a single list the Leapfrog development team could work from. A customer feedback loop I owned and evolved across most of the decade. A process for putting working prototypes in front of users before release, so feedback landed while the features were still cheap to change. None of these was a deliverable on a job description – each happened because the gap was there and the work needed it. I run [AI-assisted projects](projects/ai-workflow.qmd) the same way now.
 

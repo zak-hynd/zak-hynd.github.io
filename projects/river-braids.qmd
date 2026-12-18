@@ -13,9 +13,9 @@ Channel change from the May 2021 Canterbury flood at Focus Area West, southeast 
 :::
 
 
-A big flood doesn’t just raise water levels – it redraws the river. The question that matters afterwards is how the channels have shifted across the braidplain. Where the braids settle at low flow determines where new gravel sits, what critical infrastructure is at risk, and which farmland has been lost behind a breached stopbank. Environment Canterbury (ECan) answers this with aerial LiDAR at sub-metre accuracy, and nothing at Sentinel resolution competes with that. But LiDAR flights are expensive, scheduled, and months apart, and floods don’t wait for aircraft.
+A big flood doesn’t just raise water levels – it redraws the river. The question that matters afterwards is how the channels have shifted across the braidplain. Where the braids settle at low flow determines where new gravel sits, what critical infrastructure is at risk, and which farmland has been lost behind a breached stopbank. Environment Canterbury (ECan) tracks this with aerial LiDAR at sub-metre accuracy, and nothing at Sentinel resolution competes with that. But LiDAR flights are expensive, scheduled, and months apart, and floods don’t wait for aircraft.
 
-This project asked whether open-access satellite imagery could fill the gap between flights – a frequent, wide-area triage layer that flags where channel change has happened and points limited survey effort at the river sections that warrant it. Not a LiDAR replacement; a way of deciding where to send it. This GISC406 Remote Sensing project is framed as a proof of concept aimed at that kind of workflow.
+This project asked whether open-access satellite imagery could fill the gap between flights – a frequent, wide-area triage layer that flags where channel change has happened and points limited survey effort at the river sections that warrant it. Not a LiDAR replacement; a way of deciding where to send it. It started as a remote sensing course project, framed as a proof of concept for that kind of workflow.
 
 The test case was the May 2021 Canterbury flood, which pushed the Waimakariri to roughly 2000 cumecs – an order of magnitude above its baseline flow – and reworked the braidplain along the length of the lower river.
 
@@ -24,7 +24,7 @@ The test case was the May 2021 Canterbury flood, which pushed the Waimakariri to
 
 The obvious tool for flood mapping is optical imagery – Sentinel-2's near-infrared and green bands give a clean water index (NDWI) – but the weather that causes a flood also hides it: cloud. Radar penetrates cloud, which is why Sentinel-1 SAR is the standard flood-mapping workhorse. On a braided river it hits a different wall: water and the surrounding gravel and scrub return backscatter distributions that overlap almost completely. In this corridor the two classes separated by 2.2 dB on the better polarisation – not enough to make a confident classification, but enough to corroborate one.
 
-So neither sensor can do the job alone, and you can’t *just* blend the two different sensors’ values. The approach here combines their decisions. Every scene from either sensor is classified independently into Wet, Dry, or Uncertain, and the per-pixel labels are tallied across all passes in a time window – optical votes decide the state, agreeing SAR passes upgrade it from Provisional to Corroborated. Cloud-affected pixels stay Uncertain and simply drop out of the tally, rather than contaminating a composite. Each sensor contributes where it is strong and abstains where it is weak.
+So neither sensor can do the job alone, and you can’t *just* blend the two different sensors’ values. The approach here combines their decisions. Every scene from either sensor is classified independently into Wet, Dry, or Uncertain, and the per-pixel labels are tallied across all passes in a time window – optical votes decide the state, agreeing SAR passes upgrade it from Provisional to Corroborated. Cloud-affected pixels stay Uncertain and drop out of the tally, rather than contaminating a composite.
 
 Two of these state maps – a pre-flood baseline and a post-flood window – then compare endpoint by endpoint to produce the change map: where the corridor wetted, dried, or held.
 
@@ -39,7 +39,7 @@ The scope was set deliberately: per-pixel channel state, not channel geometry �
 
 ## What the flood did
 
-The pipeline classified both windows – a pre-flood baseline and the post-flood recession – with one calibration, across an order-of-magnitude difference in river flow. Nothing was retuned for the event. For a system meant to ingest every pass continuously, that is the property that matters most: there is no analyst standing by to recalibrate when conditions change, so the same thresholds have to hold at 50 cumecs and at 2000.
+The pipeline classified both windows – a pre-flood baseline and the post-flood recession – with one calibration, across an order-of-magnitude difference in river flow. Nothing was retuned for the event. That matters for a system meant to ingest every pass continuously: there's no analyst standing by to recalibrate when conditions change, so the same thresholds have to hold at 50 cumecs and at 2000.
 
 The change map shows the flood's signature across the corridor. About 3.3 times as much area gained water as lost it – inundation on top of migration, not migration alone. But the balance shifts along the river: in the wide braidplain, new braids cut through previously dry ground and old ones were abandoned, clear lateral migration; in the narrower sections, the existing channels mostly widened and stayed put. That distinction – braids that moved versus braids that grew – is exactly what a triage layer needs to surface, because the two patterns put different things at risk.
 
@@ -56,7 +56,7 @@ One result ran against expectation. Post-event imagery is usually worse – clou
 
 One river, one event is a thin test. The pipeline was built to make that a cheap problem to fix: it is parameterised on catchment name and area of interest, so extending to the Rakaia or the Rangitata, or to a quieter time period, is a re-run rather than a redesign. What a wider run would test is the property the single catchment could only suggest – whether one calibration really does hold across rivers and events, or whether the Waimakariri was a lucky fit.
 
-The method has obvious next steps, and I'm exploring them further:
+The method has obvious next steps:
 
 - **A smarter vote.** Confidence weighting, so passes near a classification threshold count for less than clean ones, and a decay term, so a month-old detection stops corroborating the current state. The equal-weight tally was the right starting simplification, not the end point.
 

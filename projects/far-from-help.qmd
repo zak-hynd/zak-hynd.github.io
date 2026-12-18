@@ -36,7 +36,7 @@ The network took several rounds to build. The first attempts had roads that look
 
 Verification was sanity-level. On a perceptually uniform colour ramp the network distances closely track the euclidean ones, diverging where they should: Akaroa is about 40 km from Christchurch Hospital as the crow flies and about 80 km by road, and Banks Peninsula's meshblocks showed exactly that gap. Mackenzie's 89 km looked low against the 110 km drive from Tekapo to Timaru Hospital, but Fairlie holds a good share of the district's population and sits far closer. The figures compare districts; they aren't route planning. The population data is the other limit – 2013 meshblocks, over a decade stale, so the pattern holds better than the exact numbers.
 
-The brief required an explicit point of view, and the poster's closing panel is it: for the populous-and-remote districts, rescue helicopters are the counter to road distance – a flying ambulance collapses an hour's drive into minutes. Like most of New Zealand's emergency services they run on donations and sponsorship, most of all in the regions that need them most.
+The brief required an explicit point of view, and the poster's closing panel is it: for the populous-and-remote districts, rescue helicopters are the counter to road distance – a flying ambulance collapses an hour's drive into minutes. Like most of New Zealand's emergency services, they run on donations and sponsorship, most of all in the regions that rely on them.
 
 
 ## Follow-up: deprivation and access

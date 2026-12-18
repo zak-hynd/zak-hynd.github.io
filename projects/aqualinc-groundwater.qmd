@@ -1,5 +1,5 @@
 ---
-title: "Shallow groundwater surfaces for Christchurch"
+title: "Shallow Groundwater Surfaces for Christchurch"
 subtitle: "Choosing an interpolation method by how well it predicts across gaps, and calibrating its uncertainty"
 description: "Water-table maps and their uncertainty for Christchurch City Council – Aqualinc Research internship, 2026."
 image: assets/aqualinc-groundwater/uncertainty.webp

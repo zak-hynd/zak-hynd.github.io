@@ -26,7 +26,7 @@ From the conference paper: the 3D geological model of Portoviejo, Ecuador, with 
 
 ## Africa reference map
 
-A single-page geographic reference map of Africa: 172 labels, local-name spellings with full diacritics, no inset. The work is in the hierarchy – keeping that many labels legible at a glance.
+A single-page geographic reference map of Africa: over 170 labels, local-name spellings with full diacritics, no inset. The work is in the hierarchy – keeping that many labels legible at a glance.
 
 ::: {#fig-africa .fig-capped}
 ![](assets/other-work/africa-full.webp){.lightbox fig-alt="A single-page geographic reference map of Africa, showing major rivers and lakes, and labels for geographic locations, including capitals and major cities."}

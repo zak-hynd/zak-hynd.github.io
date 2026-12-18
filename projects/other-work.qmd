@@ -1,5 +1,5 @@
 ---
-title: "Other work"
+title: "Other Work"
 description: "Smaller pieces that show something the main projects don't."
 date: 2026-07-17
 ---

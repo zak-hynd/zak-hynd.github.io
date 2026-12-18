@@ -39,7 +39,7 @@ LAEA abandoned (antimeridian artefacts). Don't revert.
 
 That entry exists because a session already tried to revert. LAEA – Lambert Azimuthal Equal Area – was the wrong call in one session, and a later one (possibly Claude Code trying to fix something unrelated) tried to bring it back. The entry heads off a third round of that – the wasted time, the burnt tokens – by naming the choice, the reason, and the wrong turn, so the next session declines it.
 
-::: {#fig-polaroid .fig-capped}
+::: {#fig-polaroid .fig-capped .dim}
 ![](assets/ai-workflow/polaroid.webp){fig-alt="A hand holding a Polaroid photograph, its image black and undeveloped, a handwritten note reading CRS: NZTM – DON'T REVERT attached below."}
 
 Leonard's whole system in one frame: the record lives outside the head because he can't form new memories. "CRS: NZTM – DON'T REVERT" is a real DECISIONS.md entry – the format that can survive between session resets.

@@ -1,5 +1,5 @@
 ---
-title: "Leapfrog + PostgreSQL drilling workflow"
+title: "Leapfrog + PostgreSQL Drilling Workflow"
 subtitle: "Rebuilding an encumbered geologic model, and the database layer beneath the tool"
 description: "Geologic modelling and database workflow for Ivanhoe Electric, Arizona."
 date: 2026-06-27
